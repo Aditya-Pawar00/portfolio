@@ -65,20 +65,6 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/Aditya-Pawar00",
   },
   {
-    id: "bharatlens-pro",
-    title: "BharatLens Pro",
-    summary:
-      "Full-stack state-level Indian demographic analytics dashboard paired with a PostgreSQL chatbot and Wikipedia fallback.",
-    category: "Full-Stack",
-    metric: "Next.js + PostgreSQL",
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "Recharts"],
-    details: [
-      "Interactive Next.js and Recharts dashboard to visualize and compare state-level demographic metrics across India.",
-      "Python assistant querying PostgreSQL directly for state statistics with a Wikipedia API fallback.",
-    ],
-    githubUrl: "https://github.com/Aditya-Pawar00",
-  },
-  {
     id: "air-writing-yolo",
     title: "Live Air Writing AI & YOLOv8 Vision",
     summary:
@@ -89,20 +75,6 @@ export const PROJECTS: ProjectItem[] = [
     details: [
       "Tracks 21 hand landmarks in real time with stroke smoothing on a digital canvas.",
       "Custom YOLOv8 model trained on Google Colab detecting Rock-Paper-Scissors gestures at 85%+ confidence.",
-    ],
-    githubUrl: "https://github.com/Aditya-Pawar00",
-  },
-  {
-    id: "moodlens",
-    title: "MoodLens",
-    summary:
-      "Offline-first Flutter journaling app combining Hive local storage with Google Gemini API sentiment analytics.",
-    category: "Mobile",
-    metric: "Offline-First + Gemini",
-    stack: ["Flutter", "Dart", "Gemini API", "Hive"],
-    details: [
-      "Persists journal entries offline-first using Hive NoSQL for instant mobile responsiveness.",
-      "Uses Google Gemini API to analyze emotional sentiment and plot longitudinal mood trends.",
     ],
     githubUrl: "https://github.com/Aditya-Pawar00",
   },
