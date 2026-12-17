@@ -21,19 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aditya Pawar — AI, Computer Vision & Systems Engineer",
+  title: "Aditya Pawar — AI, Vision & Full-Stack Engineer",
   description:
-    "Interactive developer portfolio of Aditya Pawar (B.E. AI & DS '28, Pune). Computer Vision, FastAPI systems, Three.js, Full-Stack PWAs, and Embedded IoT.",
-  keywords: [
-    "Aditya Pawar",
-    "Aditya-Pawar00",
-    "AI Engineer Pune",
-    "Computer Vision Portfolio",
-    "FastAPI",
-    "Next.js",
-    "YOLOv8",
-    "MediaPipe",
-  ],
+    "Minimal developer portfolio of Aditya Pawar (B.E. AI & DS '28, Pune). FastAPI systems, YOLOv8 & MediaPipe vision, Next.js, and Flutter.",
 };
 
 export default function RootLayout({
@@ -46,7 +36,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#07080a] text-[#f4f4f5] antialiased selection:bg-amber-500/30">
+      <body className="min-h-screen bg-[#09090b] text-[#fafafa] antialiased selection:bg-amber-500/25">
         {children}
       </body>
     </html>
