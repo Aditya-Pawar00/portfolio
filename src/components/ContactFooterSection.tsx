@@ -7,12 +7,12 @@ import { PROFILE } from "@/data/portfolioData";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 export function ContactFooterSection() {
-  const [copied, setCopied] = useState<"email" | "phone" | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  const copyText = (kind: "email" | "phone", text: string) => {
-    navigator.clipboard?.writeText(text);
-    setCopied(kind);
-    setTimeout(() => setCopied(null), 1800);
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(PROFILE.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
@@ -35,13 +35,48 @@ export function ContactFooterSection() {
             freelance work, and product collaborations.
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center overflow-hidden rounded-full bg-amber-400 text-zinc-950">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition hover:bg-amber-300"
+              >
+                <Mail className="h-4 w-4" />
+                {PROFILE.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                title="Copy email address"
+                className="border-l border-zinc-950/15 px-3 py-2.5 transition hover:bg-amber-300"
+              >
+                {copied ? (
+                  <Check className="h-4 w-4" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+              </button>
+            </div>
+
             <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-white/30 hover:bg-white/[0.08]"
             >
-              <Mail className="h-4 w-4" />
-              Email Me
+              <LinkedInIcon className="h-4 w-4 text-sky-400" />
+              LinkedIn
+            </a>
+
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-white/30 hover:bg-white/[0.08]"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              GitHub
             </a>
 
             <a
@@ -54,31 +89,13 @@ export function ContactFooterSection() {
               WhatsApp
             </a>
 
-            <button
-              type="button"
-              onClick={() => copyText("email", PROFILE.email)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-4 py-2.5 font-mono text-xs text-zinc-300 transition hover:border-amber-400/40"
+            <a
+              href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-4 py-2.5 font-mono text-xs text-zinc-300 transition hover:border-amber-400/40 hover:text-white"
             >
-              {copied === "email" ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-              ) : (
-                <Copy className="h-3.5 w-3.5 text-zinc-500" />
-              )}
-              {copied === "email" ? "Copied Email" : PROFILE.email}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => copyText("phone", PROFILE.phone)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-4 py-2.5 font-mono text-xs text-zinc-300 transition hover:border-amber-400/40"
-            >
-              {copied === "phone" ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-              ) : (
-                <Phone className="h-3.5 w-3.5 text-zinc-500" />
-              )}
-              {copied === "phone" ? "Copied Phone" : PROFILE.phone}
-            </button>
+              <Phone className="h-3.5 w-3.5 text-zinc-400" />
+              {PROFILE.phone}
+            </a>
           </div>
         </motion.div>
 
@@ -86,13 +103,11 @@ export function ContactFooterSection() {
           <span>© 2026 Aditya Pawar • Pune, India</span>
           <div className="flex items-center gap-4">
             <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
+              href={`mailto:${PROFILE.email}`}
               className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-white"
             >
-              <GitHubIcon className="h-3.5 w-3.5" />
-              GitHub
+              <Mail className="h-3.5 w-3.5" />
+              Email
             </a>
             <a
               href={PROFILE.linkedin}
@@ -102,6 +117,15 @@ export function ContactFooterSection() {
             >
               <LinkedInIcon className="h-3.5 w-3.5" />
               LinkedIn
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-white"
+            >
+              <GitHubIcon className="h-3.5 w-3.5" />
+              GitHub
             </a>
           </div>
         </footer>

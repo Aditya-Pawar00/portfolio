@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolioData";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { HeroWebGL } from "./HeroWebGL";
@@ -65,6 +65,13 @@ export function HeroSection() {
           </a>
 
           <div className="ml-1 flex items-center gap-2">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email Aditya"
+              className="rounded-full border border-white/10 bg-white/[0.03] p-3 text-zinc-300 transition hover:border-white/30 hover:text-white"
+            >
+              <Mail className="h-4 w-4" />
+            </a>
             <a
               href={PROFILE.github}
               target="_blank"
